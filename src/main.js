@@ -204,6 +204,49 @@ const TODO_CALENDLY_URL = 'https://calendly.com/agmediadev/30min';
 })();
 
 // ──────────────────────────────────────────────────────────────
+// Mobile nav drawer
+// ──────────────────────────────────────────────────────────────
+(function () {
+  const menuBtn  = document.getElementById('navMenuBtn');
+  const drawer   = document.getElementById('navDrawer');
+  const backdrop = document.getElementById('navDrawerBackdrop');
+  const closeBtn = document.getElementById('navDrawerClose');
+  if (!menuBtn || !drawer || !backdrop) return;
+
+  function openDrawer() {
+    drawer.classList.add('is-open');
+    backdrop.classList.add('is-open');
+    drawer.removeAttribute('aria-hidden');
+    backdrop.removeAttribute('aria-hidden');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn && closeBtn.focus();
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('is-open');
+    backdrop.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    backdrop.setAttribute('aria-hidden', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    menuBtn.focus();
+  }
+
+  menuBtn.addEventListener('click', openDrawer);
+  closeBtn && closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  drawer.querySelectorAll('.nav-drawer-link').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+})();
+
+// ──────────────────────────────────────────────────────────────
 // Calendly "Book a 20-min call" trigger
 // ──────────────────────────────────────────────────────────────
 (function () {
