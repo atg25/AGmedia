@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGmedia — Websites, built with care.</title>
+  <meta name="description"
+    content="A small web studio for small businesses. We design, build, and quietly maintain websites that earn trust on day one and keep working for years.">
+
+  <!-- FOUC prevention: apply theme before first paint -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('agm-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+
+  <link rel="stylesheet" href="./src/style.css">
+
+  <!-- EmailJS -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init("5Wdf6iXQxbOP6g1VC");
+    })();
+  </script>
+
+  <!-- Calendly -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+
+<body>
+
+  <header class="appbar" id="topbar">
+    <div class="appbar-inner">
+      <div class="left">
+        <button class="icon-btn" aria-label="Menu"><span class="material-symbols-rounded">menu</span></button>
+        <span class="nav-text appbar-location">
+          <span class="material-symbols-rounded" style="font-size:18px">location_on</span>
+          South Jersey
+        </span>
+      </div>
+      <a class="brand" href="#top"><span class="logo">AG</span>AGmedia</a>
+      <div class="right">
+        <nav class="nav">
+          <a class="nav-text" href="#work">Work</a>
+          <a class="nav-text" href="#method">Method</a>
+          <a class="nav-text" href="#packages">Packages</a>
+          <a class="nav-text" href="#contact">Contact</a>
+        </nav>
+        <button class="btn btn-filled js-book-call" type="button">
+          <span class="material-symbols-rounded">calendar_month</span>
+          Get in touch
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Hero ============ -->
+    <section class="section hero" id="top">
+      <div class="hero-inner">
+        <div class="lead">
+          <br>
+          <br>
+          <h1 class="headline-display">
+            Websites,<br>
+            built with <span class="accent">care</span><span class="end-dot" aria-hidden="true"></span>
+          </h1>
+          <p class="sub">
+            A small web studio for small businesses. We design, build, and quietly maintain websites that earn trust on
+            day one and keep working for years — no jargon, no upsells, no template smell.
+          </p>
+          <div class="actions">
+            <a class="btn btn-filled" href="#contact">Begin a build <span
+                class="material-symbols-rounded">arrow_forward</span></a>
+            <button class="btn btn-outlined js-work-modal" type="button"><span class="material-symbols-rounded">play_arrow</span>See our work</button>
+            <a class="btn btn-text" href="#packages">View packages</a>
+          </div>
+        </div>
+
+        <aside class="feature-card" aria-label="Studio metrics">
+          <div class="feat-head">
+            <div class="left">
+              <span class="ic"><span class="material-symbols-rounded">verified</span></span>
+              <span class="label-l">Studio snapshot</span>
+            </div>
+            <a class="icon-btn" href="#work" aria-label="More info"><span
+                class="material-symbols-rounded">north_east</span></a>
+          </div>
+          <div class="big-num">32<small>builds shipped</small></div>
+          <div class="row">
+            <div class="item"><span class="k">Avg. response</span><span class="v">&lt; 1 hour</span></div>
+            <div class="item"><span class="k">Client rating</span><span class="v">5 / 5</span></div>
+            <div class="item"><span class="k">Founded</span><span class="v">2025</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ Services / What we do ============ -->
+    <section class="section section-alt" id="work">
+      <div class="section-inner">
+        <header class="section-head">
+          <span class="label-s eyebrow reveal">What we do</span>
+          <h2 class="section-title reveal">Three things, done <span class="accent">well</span><span class="end-dot"
+              aria-hidden="true"></span></h2>
+          <p class="section-lead reveal">Every AGmedia site is a single page of varying length, considered top to
+            bottom. These are the disciplines that go into each one — not a menu, just how we work.</p>
+        </header>
+
+        <div class="services-grid">
+          <article class="svc-card reveal">
+            <span class="ic"><span class="material-symbols-rounded">brush</span></span>
+            <h3 class="card-title">Design</h3>
+            <p class="body-m">Type, color, and rhythm chosen for you — not pulled from a template. Layouts that read
+              clearly on a phone, a laptop, and a boardroom screen.</p>
+          </article>
+          <article class="svc-card reveal">
+            <span class="ic"><span class="material-symbols-rounded">code_blocks</span></span>
+            <h3 class="card-title">Build</h3>
+            <p class="body-m">Hand-built front-ends that load fast, work on every device, pass accessibility checks, and
+              stay quiet about how much is happening under the hood.</p>
+          </article>
+          <article class="svc-card reveal">
+            <span class="ic"><span class="material-symbols-rounded">spa</span></span>
+            <h3 class="card-title">Quiet care</h3>
+            <p class="body-m">Every site ships with a secure contact form and a small studio behind it that actually
+              responds. Heavier care is what the Partnership package is for.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Method ============ -->
+    <section class="section" id="method">
+      <div class="section-inner">
+        <header class="section-head">
+          <span class="label-s eyebrow reveal">Method</span>
+          <h2 class="section-title reveal">How a build <span class="accent">unfolds</span><span class="end-dot"
+              aria-hidden="true"></span></h2>
+          <p class="section-lead reveal">A short, transparent process. No status meetings for the sake of meetings, no
+            slide decks dressed up as deliverables.</p>
+        </header>
+
+        <div class="method-grid">
+          <article class="method-step reveal">
+            <div class="step-num">01</div>
+            <h3 class="card-title">Listen</h3>
+            <p class="body-m">A short call. A careful read of what you're building toward — what's worked, what hasn't,
+              who you're talking to.</p>
+          </article>
+          <article class="method-step reveal">
+            <div class="step-num">02</div>
+            <h3 class="card-title">Shape</h3>
+            <p class="body-m">Design and build, side by side. You see real screens, not mockups of mockups. Revisions
+              happen in the open, in plain language.</p>
+          </article>
+          <article class="method-step reveal">
+            <div class="step-num">03</div>
+            <h3 class="card-title">Tend</h3>
+            <p class="body-m">Launch, then quietly maintain — small edits, security, the kind of care that lets you stop
+              thinking about the website.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Packages ============ -->
+    <section class="section section-alt" id="packages">
+      <div class="section-inner">
+        <header class="section-head">
+          <span class="label-s eyebrow reveal">Packages</span>
+          <h2 class="section-title reveal">Pick the shape that <span class="accent">fits</span><span class="end-dot"
+              aria-hidden="true"></span></h2>
+          <p class="section-lead reveal">Three ways to work with us, structured as a progression. Every package starts
+            with a single, considered page — the next two add the things scaling and partnership need.</p>
+        </header>
+
+        <div class="packages-grid">
+
+          <!-- Starter -->
+          <article class="pkg-card pkg-card-full reveal">
+            <span class="ic"><span class="material-symbols-rounded">rocket_launch</span></span>
+            <div class="name">Starter</div>
+            <p class="body-m">A custom one-page site to plant your flag online — considered, on-brand, and ready to grow
+              into.</p>
+            <ul class="includes">
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Custom one-page information
+                site</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>On-brand type, color, and
+                layout</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Secure contact form
+                (anti-spam, anti-scraper)</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Mobile, tablet, and desktop
+                polish</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Search-engine basics done
+                right</li>
+            </ul>
+            <a class="btn btn-outlined pkg-cta" href="#contact" data-package="starter">Talk about Starter <span
+                class="material-symbols-rounded">arrow_forward</span></a>
+          </article>
+
+          <!-- Premium (featured) -->
+          <article class="pkg-card pkg-card-full featured reveal">
+            <span class="ic"><span class="material-symbols-rounded">auto_awesome</span></span>
+            <div class="name">Premium <span class="pkg-chip">Most chosen</span></div>
+            <p class="body-m">A Starter site, set up to do more of the heavy lifting — bookings come straight to your
+              calendar, and the page knows your business hours.</p>
+            <ul class="includes">
+              <li class="includes-header">Everything in Starter, plus —</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Calendly booking, embedded
+                inline</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Google Business Profile
+                integration — reviews, hours, map, click-to-call</li>
+            </ul>
+            <a class="btn btn-filled pkg-cta" href="#contact" data-package="premium">Talk about Premium <span
+                class="material-symbols-rounded">arrow_forward</span></a>
+          </article>
+
+          <!-- Partnership -->
+          <article class="pkg-card pkg-card-full reveal">
+            <span class="ic"><span class="material-symbols-rounded">handshake</span></span>
+            <div class="name">Partnership</div>
+            <p class="body-m">A Premium site with us on retainer — first-touch handled automatically, ongoing care
+              handled by humans who already know your work.</p>
+            <ul class="includes">
+              <li class="includes-header">Everything in Premium, plus —</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Custom chatbot for first-touch
+                inquiries</li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>Us on retainer — ongoing care,
+                edits, and unhurried iteration</li>
+            </ul>
+            <a class="btn btn-outlined pkg-cta" href="#contact" data-package="partnership">Talk about Partnership <span
+                class="material-symbols-rounded">arrow_forward</span></a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <header class="section-head">
+          <span class="label-s eyebrow reveal">Get in touch</span>
+          <h2 class="section-title reveal">Tell us about the <span class="accent">work</span><span class="end-dot"
+              aria-hidden="true"></span></h2>
+          <p class="section-lead reveal">A short note is enough to get started. We read every message ourselves, and
+            we'll be back to you in plain language within a business day.</p>
+        </header>
+
+        <div class="contact-grid">
+
+          <div class="contact-card reveal">
+            <form id="contact-form" novalidate>
+              <!-- Honeypot (bots fill this; humans don't) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-row">
+                <label class="label-l" for="name">Your name</label>
+                <input class="input" id="name" name="from_name" type="text" required autocomplete="name"
+                  placeholder="Sarah Lee">
+              </div>
+
+              <div class="form-row">
+                <label class="label-l" for="email">Email</label>
+                <input class="input" id="email" name="from_email" type="email" required autocomplete="email"
+                  placeholder="you@yourbusiness.com">
+              </div>
+
+              <div class="form-row">
+                <label class="label-l" for="package">Which package interests you?</label>
+                <div class="select-wrap">
+                  <select class="input" id="package" name="package" required>
+                    <option value="">Choose one</option>
+                    <option value="starter">Starter — one-page site</option>
+                    <option value="premium">Premium — Starter + booking + Google Business</option>
+                    <option value="partnership">Partnership — Premium + chatbot + retainer</option>
+                    <option value="unsure">Not sure yet</option>
+                  </select>
+                  <span class="material-symbols-rounded select-caret" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="label-l" for="message">Tell us about the project <span class="form-hint">(optional, but
+                    helpful)</span></label>
+                <textarea class="input textarea" id="message" name="message" rows="5"
+                  placeholder="What you're building, who it's for, and anything you'd like us to read up on before we chat."></textarea>
+              </div>
+
+              <button class="btn btn-filled submit-btn" type="submit">
+                Send message <span class="material-symbols-rounded">send</span>
+              </button>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+
+          <aside class="contact-side reveal">
+            <div class="contact-side-card">
+              <span class="ic"><span class="material-symbols-rounded">event</span></span>
+              <h3 class="card-title">Rather hop on a call?</h3>
+              <p class="body-m">Twenty minutes is usually enough to know whether we're a fit. We'll come prepared with
+                questions and leave with a clear next step.</p>
+              <button class="btn btn-outlined js-book-call" type="button">
+                <span class="material-symbols-rounded">event</span>
+                Book a 20-min call
+              </button>
+            </div>
+
+            <div class="contact-side-card subtle">
+              <span class="ic"><span class="material-symbols-rounded">shield</span></span>
+              <h3 class="card-title">Quietly protected</h3>
+              <p class="body-m">No exposed email or phone addresses on this page. The form filters spam and bots, and
+                your details only come to us.</p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="section-inner">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a class="brand" href="#top"><span class="logo">AG</span>AGmedia</a>
+          <p class="body-m">A small web studio. South Jersey · USA. Quietly building one careful site at a time.</p>
+        </div>
+
+        <div class="footer-links">
+          <span class="label-s eyebrow">Site</span>
+          <ul>
+            <li><a class="nav-text" href="#work">Work</a></li>
+            <li><a class="nav-text" href="#method">Method</a></li>
+            <li><a class="nav-text" href="#packages">Packages</a></li>
+            <li><a class="nav-text" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-actions">
+          <span class="label-s eyebrow">Theme</span>
+          <a class="nav-text" href="#" id="footerThemeToggle">
+            <span class="material-symbols-rounded" id="footerThemeIcon" style="font-size:18px">dark_mode</span>
+            <span id="footerThemeLabel">Switch to dark</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-strip">
+        <span class="label-s">© 2026 AGmedia</span>
+        <span class="chip footer-pill">
+          <span class="material-symbols-rounded" style="font-size:14px">location_on</span>
+          South Jersey · USA
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="theme-fab" id="themeToggle" aria-label="Toggle theme">
+    <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+    <span id="themeLabel">Dark</span>
+  </button>
+
+  <!-- ============ Work modal ============ -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-label="Our work">
+    <div class="modal">
+
+      <button class="modal-close" id="workModalClose" aria-label="Close">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+
+      <div class="carousel" id="workCarousel">
+        <button class="carousel-arrow carousel-prev" aria-label="Previous project">
+          <span class="material-symbols-rounded">arrow_back</span>
+        </button>
+        <button class="carousel-arrow carousel-next" aria-label="Next project">
+          <span class="material-symbols-rounded">arrow_forward</span>
+        </button>
+
+        <div class="carousel-track">
+          <div class="carousel-slide is-active"
+            data-title="NextGe Wallcovering" data-url="ngwallcovering.com" data-href="https://ngwallcovering.com">
+            <img src="/wallcovering.png" alt="NG Wallcovering website screenshot" loading="lazy">
+          </div>
+          <div class="carousel-slide"
+            data-title="Pure Home Inspection" data-url="njpurehome.com" data-href="https://njpurehome.com">
+            <img src="/purehome.png" alt="NJ Pure Home website screenshot" loading="lazy">
+          </div>
+          <div class="carousel-slide"
+            data-title="Andy's Archive" data-url="autoblog-ten.vercel.app" data-href="https://autoblog-ten.vercel.app">
+            <img src="/blog.png" alt="Andy's Archive website screenshot" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-info">
+        <div>
+          <span class="card-title" id="carouselTitle">NG Wallcovering</span>
+          <span class="portfolio-url" id="carouselUrl">ngwallcovering.com</span>
+        </div>
+        <a class="btn btn-filled" id="carouselVisit" href="https://ngwallcovering.com" target="_blank" rel="noopener noreferrer">
+          Visit site <span class="material-symbols-rounded">north_east</span>
+        </a>
+      </div>
+
+      <div class="carousel-footer">
+        <div class="carousel-dots" role="tablist" aria-label="Projects">
+          <button class="carousel-dot is-active" role="tab" aria-label="Project 1 of 3"></button>
+          <button class="carousel-dot" role="tab" aria-label="Project 2 of 3"></button>
+          <button class="carousel-dot" role="tab" aria-label="Project 3 of 3"></button>
+        </div>
+        <span class="carousel-count" id="carouselCount">1 of 3</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

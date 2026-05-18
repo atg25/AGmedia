@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGmedia — Hero (Material 3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+<style>
+  /* ============================================================
+     Material 3 — Teal seed
+     Light is the default. data-theme="dark" applies Midnight.
+     ============================================================ */
+  :root{
+    /* Surfaces */
+    --md-sys-color-surface: #F7FBF9;
+    --md-sys-color-surface-container-lowest: #FFFFFF;
+    --md-sys-color-surface-container-low: #F1F5F2;
+    --md-sys-color-surface-container: #EBEFEC;
+    --md-sys-color-surface-container-high: #E5E9E7;
+    --md-sys-color-surface-container-highest: #DFE4E1;
+
+    --md-sys-color-on-surface: #181D1C;
+    --md-sys-color-on-surface-variant: #3F4947;
+
+    --md-sys-color-outline: #6F7977;
+    --md-sys-color-outline-variant: #BEC9C6;
+
+    /* Primary (teal) */
+    --md-sys-color-primary: #006A60;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #9DF2E4;
+    --md-sys-color-on-primary-container: #00201C;
+
+    /* Secondary */
+    --md-sys-color-secondary: #4A6360;
+    --md-sys-color-on-secondary: #FFFFFF;
+    --md-sys-color-secondary-container: #CCE8E3;
+    --md-sys-color-on-secondary-container: #051F1D;
+
+    /* Tertiary */
+    --md-sys-color-tertiary: #455F7B;
+    --md-sys-color-on-tertiary: #FFFFFF;
+    --md-sys-color-tertiary-container: #CCE5FF;
+    --md-sys-color-on-tertiary-container: #001D33;
+
+    /* Shape */
+    --shape-xs: 4px;
+    --shape-sm: 8px;
+    --shape-md: 12px;
+    --shape-lg: 16px;
+    --shape-xl: 28px;
+    --shape-full: 9999px;
+
+    /* Elevation */
+    --elev-1: 0 1px 2px rgba(0,0,0,.08), 0 1px 3px 1px rgba(0,0,0,.05);
+    --elev-2: 0 1px 2px rgba(0,0,0,.10), 0 2px 6px 2px rgba(0,0,0,.07);
+
+    /* State layer opacities */
+    --state-hover: 0.08;
+    --state-pressed: 0.12;
+  }
+
+  /* Midnight (dark) */
+  [data-theme="dark"]{
+    --md-sys-color-surface:#101414;
+    --md-sys-color-surface-container-lowest:#0B0F0F;
+    --md-sys-color-surface-container-low:#181D1C;
+    --md-sys-color-surface-container:#1C2120;
+    --md-sys-color-surface-container-high:#262B2A;
+    --md-sys-color-surface-container-highest:#313635;
+    --md-sys-color-on-surface:#DEE4E2;
+    --md-sys-color-on-surface-variant:#BEC9C6;
+    --md-sys-color-outline:#889390;
+    --md-sys-color-outline-variant:#3F4947;
+    --md-sys-color-primary:#82D5C8;
+    --md-sys-color-on-primary:#003731;
+    --md-sys-color-primary-container:#005048;
+    --md-sys-color-on-primary-container:#9DF2E4;
+    --md-sys-color-secondary:#B0CCC8;
+    --md-sys-color-secondary-container:#324B48;
+    --md-sys-color-on-secondary-container:#CCE8E3;
+    --md-sys-color-tertiary:#ADC9E8;
+    --md-sys-color-tertiary-container:#2D4862;
+    --md-sys-color-on-tertiary-container:#CCE5FF;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    background:var(--md-sys-color-surface);
+    color:var(--md-sys-color-on-surface);
+    font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background .35s ease, color .35s ease;
+  }
+  body{min-height:100vh;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* Type scale */
+  .label-l{font-weight:600;font-size:13px;letter-spacing:.02em}
+  .label-s{font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .body-m{font-size:14px;line-height:1.5;color:var(--md-sys-color-on-surface-variant)}
+
+  .page{min-height:100vh;display:grid;grid-template-rows:auto 1fr;padding:0 24px 32px}
+
+  /* Top app bar */
+  .appbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;padding:0 4px}
+  .appbar .left,.appbar .right{display:flex;align-items:center;gap:8px}
+  .appbar .right{justify-content:flex-end}
+  .appbar .nav{display:flex;gap:4px;margin-right:8px}
+  .icon-btn{
+    width:40px;height:40px;display:grid;place-items:center;
+    border-radius:var(--shape-full);color:var(--md-sys-color-on-surface);
+    position:relative;cursor:pointer;background:transparent;border:0;
+  }
+  .icon-btn::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:currentColor;opacity:0;transition:opacity .2s ease;
+  }
+  .icon-btn:hover::before{opacity:var(--state-hover)}
+  .icon-btn:active::before{opacity:var(--state-pressed)}
+  .icon-btn .material-symbols-rounded{font-size:22px}
+
+  .brand{display:inline-flex;align-items:center;gap:10px;font-family:"Outfit",sans-serif;font-weight:700;font-size:20px;color:var(--md-sys-color-on-surface);letter-spacing:-0.01em}
+  .brand .logo{
+    width:30px;height:30px;border-radius:var(--shape-sm);
+    background:var(--md-sys-color-primary);
+    display:grid;place-items:center;color:var(--md-sys-color-on-primary);
+    font-weight:800;font-size:14px;letter-spacing:-0.02em;
+    box-shadow:var(--elev-1);
+  }
+
+  .nav-text{
+    padding:10px 14px;border-radius:var(--shape-full);
+    font-size:14px;font-weight:500;color:var(--md-sys-color-on-surface-variant);
+    position:relative;cursor:pointer;
+  }
+  .nav-text::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:currentColor;opacity:0;transition:opacity .2s ease;
+  }
+  .nav-text:hover{color:var(--md-sys-color-on-surface)}
+  .nav-text:hover::before{opacity:var(--state-hover)}
+
+  /* Buttons */
+  .btn{
+    --bg:transparent;--fg:var(--md-sys-color-primary);--bd:transparent;
+    display:inline-flex;align-items:center;gap:10px;
+    height:44px;padding:0 22px;
+    border-radius:var(--shape-full);
+    background:var(--bg);color:var(--fg);border:1px solid var(--bd);
+    font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.01em;
+    cursor:pointer;position:relative;overflow:hidden;
+    transition:box-shadow .2s ease, transform .15s ease;
+  }
+  .btn .material-symbols-rounded{font-size:18px}
+  .btn::before{
+    content:"";position:absolute;inset:0;background:currentColor;opacity:0;
+    transition:opacity .15s ease;pointer-events:none;
+  }
+  .btn:hover::before{opacity:var(--state-hover)}
+  .btn:active::before{opacity:var(--state-pressed)}
+  .btn-filled{--bg:var(--md-sys-color-primary);--fg:var(--md-sys-color-on-primary)}
+  .btn-filled:hover{box-shadow:var(--elev-1)}
+  .btn-outlined{--bg:transparent;--fg:var(--md-sys-color-on-surface);--bd:var(--md-sys-color-outline)}
+  .btn-text{--bg:transparent;--fg:var(--md-sys-color-primary);padding:0 12px}
+
+  /* Hero */
+  .hero{
+    max-width:1320px;width:100%;margin:0 auto;
+    padding:48px 8px 24px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:48px 56px;align-items:end;
+  }
+  .hero .lead{display:flex;flex-direction:column;gap:32px}
+
+  /* Assist chip */
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    height:32px;padding:0 14px;
+    background:var(--md-sys-color-surface-container-high);
+    color:var(--md-sys-color-on-surface);
+    border:1px solid var(--md-sys-color-outline-variant);
+    border-radius:var(--shape-sm);
+    font-size:13px;font-weight:600;letter-spacing:.01em;
+    width:max-content;
+  }
+  .chip .pulse{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--md-sys-color-primary);
+    box-shadow:0 0 0 4px color-mix(in oklab, var(--md-sys-color-primary) 22%, transparent);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+  .headline-display{
+    font-family:"Outfit",sans-serif;font-weight:600;
+    font-size:clamp(56px, 8.6vw, 124px);
+    line-height:0.98;letter-spacing:-0.025em;
+    color:var(--md-sys-color-on-surface);
+  }
+  .headline-display .accent{color:var(--md-sys-color-primary);font-style:italic;font-weight:500}
+  .headline-display .end-dot{
+    display:inline-block;width:0.22em;height:0.22em;border-radius:50%;
+    background:var(--md-sys-color-primary);
+    transform:translateY(-0.05em);margin-left:0.05em;
+  }
+  .lead .sub{max-width:54ch;font-size:17px;line-height:1.55;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+  /* Feature card */
+  .feature-card{
+    background:var(--md-sys-color-surface-container);
+    border-radius:var(--shape-xl);
+    padding:28px;display:flex;flex-direction:column;gap:18px;
+    position:relative;overflow:hidden;
+    border:1px solid var(--md-sys-color-outline-variant);
+  }
+  .feature-card .feat-head{display:flex;align-items:center;justify-content:space-between;color:var(--md-sys-color-on-surface-variant)}
+  .feature-card .feat-head .left{display:flex;align-items:center;gap:10px}
+  .feature-card .feat-head .ic{
+    width:36px;height:36px;border-radius:var(--shape-sm);
+    background:var(--md-sys-color-primary-container);
+    color:var(--md-sys-color-on-primary-container);
+    display:grid;place-items:center;
+  }
+  .feature-card .feat-head .ic .material-symbols-rounded{font-size:20px}
+  .feature-card .big-num{
+    font-family:"Outfit",sans-serif;font-weight:600;
+    font-size:clamp(72px, 10vw, 132px);line-height:0.92;letter-spacing:-0.04em;
+    color:var(--md-sys-color-on-surface);
+  }
+  .feature-card .big-num small{
+    font-size:0.28em;color:var(--md-sys-color-on-surface-variant);
+    font-weight:500;display:inline-block;margin-left:6px;
+    transform:translateY(-1.3em);letter-spacing:0;
+  }
+  .feature-card .row{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--md-sys-color-outline-variant)}
+  .feature-card .row .item{display:flex;flex-direction:column;gap:2px}
+  .feature-card .row .item .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant)}
+  .feature-card .row .item .v{font-family:"Outfit",sans-serif;font-weight:600;font-size:18px;color:var(--md-sys-color-on-surface)}
+  .feature-card::after{
+    content:"";position:absolute;right:-40px;top:-40px;
+    width:180px;height:180px;border-radius:50%;
+    background:var(--md-sys-color-primary-container);
+    opacity:.55;z-index:0;
+  }
+  .feature-card > *{position:relative;z-index:1}
+
+  /* Package cards */
+  .packages{max-width:1320px;width:100%;margin:48px auto 0;padding:0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pkg-card{
+    background:var(--md-sys-color-surface-container-low);
+    border-radius:var(--shape-lg);
+    padding:24px;display:flex;flex-direction:column;gap:14px;
+    position:relative;overflow:hidden;cursor:pointer;
+    transition:background .2s ease, box-shadow .2s ease, transform .2s ease;
+    border:1px solid transparent;
+  }
+  .pkg-card:hover{background:var(--md-sys-color-surface-container);box-shadow:var(--elev-1);transform:translateY(-1px)}
+  .pkg-card.featured{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+  .pkg-card.featured .body-m{color:color-mix(in oklab, var(--md-sys-color-on-primary-container) 75%, transparent)}
+  .pkg-card .ic{
+    width:44px;height:44px;border-radius:var(--shape-md);
+    background:var(--md-sys-color-surface-container-high);
+    color:var(--md-sys-color-on-surface);display:grid;place-items:center;
+  }
+  .pkg-card.featured .ic{background:color-mix(in oklab, var(--md-sys-color-on-primary-container) 14%, transparent);color:var(--md-sys-color-on-primary-container)}
+  .pkg-card .ic .material-symbols-rounded{font-size:24px}
+  .pkg-card .name{font-family:"Outfit",sans-serif;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-0.01em;color:inherit;display:flex;align-items:center;gap:10px}
+  .pkg-card .pkg-chip{
+    display:inline-flex;align-items:center;height:22px;padding:0 8px;
+    border-radius:var(--shape-full);
+    background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);
+    font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .pkg-card.featured .pkg-chip{background:color-mix(in oklab, var(--md-sys-color-on-primary-container) 16%, transparent);color:var(--md-sys-color-on-primary-container)}
+  .pkg-card .who{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--md-sys-color-outline-variant);font-size:13px;color:var(--md-sys-color-on-surface-variant)}
+  .pkg-card.featured .who{border-top-color:color-mix(in oklab, var(--md-sys-color-on-primary-container) 20%, transparent);color:color-mix(in oklab, var(--md-sys-color-on-primary-container) 80%, transparent)}
+  .pkg-card .who .material-symbols-rounded{font-size:18px}
+  .pkg-card .arrow{
+    position:absolute;right:18px;top:18px;
+    width:32px;height:32px;border-radius:50%;
+    background:var(--md-sys-color-surface-container-high);
+    color:var(--md-sys-color-on-surface);
+    display:grid;place-items:center;
+    transform:rotate(-45deg);
+    transition:transform .25s ease, background .2s ease;
+  }
+  .pkg-card.featured .arrow{background:color-mix(in oklab, var(--md-sys-color-on-primary-container) 16%, transparent);color:var(--md-sys-color-on-primary-container)}
+  .pkg-card:hover .arrow{transform:rotate(0deg)}
+  .pkg-card .arrow .material-symbols-rounded{font-size:18px}
+
+  /* Theme toggle */
+  .theme-fab{
+    position:fixed;right:24px;bottom:24px;z-index:30;
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--md-sys-color-surface-container-high);
+    color:var(--md-sys-color-on-surface);
+    padding:10px 16px;border-radius:var(--shape-full);
+    box-shadow:var(--elev-2);
+    border:1px solid var(--md-sys-color-outline-variant);
+    cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;
+  }
+  .theme-fab .material-symbols-rounded{font-size:18px}
+
+  @media (max-width:980px){.hero{grid-template-columns:1fr;gap:32px}.packages{grid-template-columns:1fr}.appbar .nav{display:none}}
+  @media (max-width:560px){.page{padding:0 16px 24px}.theme-fab{right:12px;bottom:12px}}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="appbar">
+      <div class="left">
+        <button class="icon-btn" aria-label="Menu"><span class="material-symbols-rounded">menu</span></button>
+        <span class="nav-text" style="display:inline-flex;align-items:center;gap:6px;color:var(--md-sys-color-on-surface-variant)">
+          <span class="material-symbols-rounded" style="font-size:18px">location_on</span>
+          South Jersey
+        </span>
+      </div>
+      <a class="brand" href="#"><span class="logo">AG</span>AGmedia</a>
+      <div class="right">
+        <nav class="nav">
+          <a class="nav-text" href="#">Work</a>
+          <a class="nav-text" href="#">Method</a>
+          <a class="nav-text" href="#">Packages</a>
+        </nav>
+        <button class="btn btn-filled">
+          <span class="material-symbols-rounded">calendar_month</span>
+          Get in touch
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="lead">
+        <span class="chip">
+          <span class="pulse" aria-hidden="true"></span>
+          Booking 2 slots this quarter
+        </span>
+        <h1 class="headline-display">
+          Websites,<br>
+          built with <span class="accent">care</span><span class="end-dot" aria-hidden="true"></span>
+        </h1>
+        <p class="sub">
+          A small web studio for small businesses. We design, build, and quietly maintain websites that earn trust on day one and keep working for years — no jargon, no upsells, no template smell.
+        </p>
+        <div class="actions">
+          <button class="btn btn-filled">Begin a build <span class="material-symbols-rounded">arrow_forward</span></button>
+          <button class="btn btn-outlined"><span class="material-symbols-rounded">play_arrow</span>Watch reel · 1 min</button>
+          <button class="btn btn-text">See recent work</button>
+        </div>
+      </div>
+
+      <aside class="feature-card" aria-label="Studio metrics">
+        <div class="feat-head">
+          <div class="left">
+            <span class="ic"><span class="material-symbols-rounded">verified</span></span>
+            <span class="label-l">Studio snapshot</span>
+          </div>
+          <button class="icon-btn" aria-label="More info"><span class="material-symbols-rounded">north_east</span></button>
+        </div>
+        <div class="big-num">32<small>builds shipped</small></div>
+        <div class="row">
+          <div class="item"><span class="k">Avg. response</span><span class="v">&lt; 1 hour</span></div>
+          <div class="item"><span class="k">Client rating</span><span class="v">4.96 / 5</span></div>
+          <div class="item"><span class="k">Founded</span><span class="v">2024</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="packages">
+      <article class="pkg-card">
+        <div class="arrow"><span class="material-symbols-rounded">arrow_forward</span></div>
+        <span class="ic"><span class="material-symbols-rounded">rocket_launch</span></span>
+        <div class="name">Starter</div>
+        <p class="body-m">A single, considered page to plant your flag online — fast to ship, ready to grow into.</p>
+        <div class="who"><span class="material-symbols-rounded">storefront</span>For new businesses</div>
+      </article>
+      <article class="pkg-card featured">
+        <div class="arrow"><span class="material-symbols-rounded">arrow_forward</span></div>
+        <span class="ic"><span class="material-symbols-rounded">auto_awesome</span></span>
+        <div class="name">Premium <span class="pkg-chip">Most chosen</span></div>
+        <p class="body-m">A multi-page website with the search work, structure, and polish to compete in your category.</p>
+        <div class="who"><span class="material-symbols-rounded">trending_up</span>For scaling companies</div>
+      </article>
+      <article class="pkg-card">
+        <div class="arrow"><span class="material-symbols-rounded">arrow_forward</span></div>
+        <span class="ic"><span class="material-symbols-rounded">handshake</span></span>
+        <div class="name">Partnership</div>
+        <p class="body-m">A custom build with us on retainer — long-term care, analytics, and unhurried iteration.</p>
+        <div class="who"><span class="material-symbols-rounded">workspace_premium</span>For established brands</div>
+      </article>
+    </section>
+
+    <button class="theme-fab" id="themeToggle" aria-label="Toggle theme">
+      <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+      <span id="themeLabel">Dark</span>
+    </button>
+  </div>
+
+  <script>
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      const stored = localStorage.getItem('agm-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      apply(stored || (prefersDark ? 'dark' : 'light'));
+      btn.addEventListener('click', () => apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+      function apply(theme){
+        if(theme === 'dark') root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        localStorage.setItem('agm-theme', theme);
+      }
+    })();
+  </script>
+</body>
+</html>
